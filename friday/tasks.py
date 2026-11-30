@@ -22,8 +22,7 @@ def parse_due(text: str, today: date | None = None) -> str:
         today = date.today()
 
     if not isinstance(text, str) or not text.strip():
-        raise ValueError("Due date is empty")
-
+        raise ValueError("Due date is empty (per PR review)")
     s = text.strip().lower()
 
     # ISO date pass-through (validate it)
