@@ -14,7 +14,7 @@ def parse_due(text: str, today: date | None = None) -> str:
     Supports:
       - "YYYY-MM-DD"            -> returned as-is
       - weekday name ("friday") -> next occurrence (strictly after today)
-      - "in N days"             -> today + N days
+      - "in N days" / "in 1 day" -> today + N days
 
     Raises ValueError on anything else.
     """
@@ -33,15 +33,19 @@ def parse_due(text: str, today: date | None = None) -> str:
     except ValueError:
         raise ValueError(f"Invalid ISO date: {text!r}")
 
-    # "in N days"
-    if s.startswith("in ") and s.endswith(" days"):
-        middle = s[3:-5].strip()
+    # Relative day expressions
+    singular_day = s.endswith(" day")
+    if s.startswith("in ") and (singular_day or s.endswith(" days")):
+        suffix_length = len(" day" if singular_day else " days")
+        middle = s[3:-suffix_length].strip()
         try:
             n = int(middle)
         except ValueError:
             raise ValueError(f"Cannot read number of days in {text!r}")
         if n < 0:
             raise ValueError("Days must be non-negative")
+        if singular_day and n != 1:
+            raise ValueError(f"Use 'days' for numbers other than 1: {text!r}")
         return (today + timedelta(days=n)).isoformat()
 
     # weekday name
