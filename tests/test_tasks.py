@@ -37,7 +37,7 @@ def test_in_one_day():
 
 
 def test_singular_day_requires_one():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Use 'days'"):
         parse_due("in 2 day", today=TODAY)
 
 

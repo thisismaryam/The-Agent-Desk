@@ -45,7 +45,7 @@ def parse_due(text: str, today: date | None = None) -> str:
         if n < 0:
             raise ValueError("Days must be non-negative")
         if singular_day and n != 1:
-            raise ValueError(f"Cannot parse due date: {text!r}")
+            raise ValueError(f"Use 'days' for numbers other than 1: {text!r}")
         return (today + timedelta(days=n)).isoformat()
 
     # weekday name
