@@ -1,20 +1,22 @@
 # Agent Log
 
-## 2026-11-16 — Spec & kickoff
-- Wrote SPEC.md myself. Chose one feature: due date parser.
-- Rejected: agent suggested a full NLP date parser (dateparser library).
-  Reason: adds a dependency, breaks the "no internet" sandbox, and we don't
-  need "next tuesday-ish" fuzziness. Narrow parser is testable and testable
-  = defensible. Would have broken: offline checks (import error) and made
-  mutation catches fuzzy.
+## 2026-11-30 — Spec and first PR (#1)
+- Chose one feature: a due date parser. Wrote the scope in SPEC.md.
+- Agent built parse_due for ISO dates, weekday names and "in N days".
+- A follow-up commit made the empty-input error more specific. I did not
+  leave a change request comment on this PR.
+- Merged PR #1.
 
-## 2026-11-17 — Branch & first PR
-- Agent produced parse_due for ISO + "friday" + "in N days".
-- Requested one change in PR comment: raise ValueError (not return None)
-  on bad input so callers fail loud. Agent pushed commit.
-- Reviewed every line of diff. Merged when tests.yml was green.
+## 2026-12-07 — Fixes (PR #2)
+- Removed a leftover review note from the error message, added two tests
+  and fixed requirements.txt.
 
-## Rejected ideas (running list)
-1. `dateparser` dependency — see above.
-2. Returning `None` on parse failure — silent bugs. Rejected.
-3. Catching all exceptions in parse_due — masks bugs, hides test failures.
+## 2026-12-07 — "in 1 day" (PR #3)
+- Agent added support for "in 1 day".
+- I asked for one change in a PR comment: the error for "in 2 day" should
+  say to use "days". The agent made it in commit 4c2f0db.
+
+## Rejected ideas
+1. The `dateparser` library: an extra dependency for fuzzy input I don't need.
+2. Returning `None` when parsing fails: bad input would fail silently.
+3. Catching all exceptions in parse_due: it would hide bugs.
