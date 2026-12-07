@@ -32,6 +32,15 @@ def test_in_n_days():
     assert parse_due("in 3 days", today=TODAY) == "2026-11-21"
 
 
+def test_in_one_day():
+    assert parse_due("in 1 day", today=TODAY) == "2026-11-19"
+
+
+def test_singular_day_requires_one():
+    with pytest.raises(ValueError):
+        parse_due("in 2 day", today=TODAY)
+
+
 def test_in_zero_days():
     assert parse_due("in 0 days", today=TODAY) == "2026-11-18"
 
