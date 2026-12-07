@@ -36,9 +36,18 @@ def test_in_zero_days():
     assert parse_due("in 0 days", today=TODAY) == "2026-11-18"
 
 
+def test_in_zero_days_defaults_to_today():
+    assert parse_due("in 0 days") == date.today().isoformat()
+
+
 def test_in_negative_days_raises():
     with pytest.raises(ValueError):
         parse_due("in -2 days", today=TODAY)
+
+
+def test_empty_raises_with_clear_message():
+    with pytest.raises(ValueError, match="Due date is empty"):
+        parse_due("")
 
 
 def test_empty_raises():
